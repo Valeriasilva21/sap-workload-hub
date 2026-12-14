@@ -94,6 +94,12 @@ La primera vez la base está vacía: agrega al equipo en **Equipo**, o usa **Res
 - Las acciones del store no cambiaron: la sincronización es transparente para los componentes.
 - El indicador de la barra lateral muestra *En vivo*, *Guardando…* o *Sin guardar* (con el error y botón para reintentar).
 
+### Evitar la pausa por inactividad
+
+El plan gratuito de Supabase pausa los proyectos tras unos 7 días sin actividad. `.github/workflows/keepalive.yml` hace una lectura mínima cada 2 días para evitarlo (no está garantizado por Supabase). Si el proyecto llega a pausarse, se reactiva desde su panel con **Restore project**.
+
+GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin actividad en el repositorio. Se vuelve a activar en Actions → Mantener activa la base → **Enable workflow**.
+
 ### Seguridad: acceso abierto
 
 Se eligió **acceso sin login**: cualquiera con el link puede ver y modificar los datos, porque la clave publicable va dentro de la página. Las políticas `open_*` de `schema.sql` lo hacen explícito. Para cerrarlo: activar Supabase Auth (por ejemplo login por email), deshabilitar el registro público e invitar al equipo, y reemplazar las políticas `open_*` por políticas `to authenticated`.
